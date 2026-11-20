@@ -110,15 +110,23 @@ static void   copyStringsAndComputeLength( NSMutableString *self,
                                            NSString **strings,
                                            unsigned int count)
 {
-   NSUInteger  i;
+   NSString     *copy;
+   NSUInteger   i;
+   NSUInteger   len;
 
    self->_length = 0;
+   self->_count  = 0;
    for( i = 0; i < count; i++)
    {
-      self->_storage[ i]  = [strings[ i] copy];
-      self->_length      += [strings[ i] length];
+      len = [strings[ i] length];
+      if( ! len)
+         continue;
+
+      copy = [strings[ i] copy];
+      assert( copy);
+      self->_storage[ self->_count++] = copy;
+      self->_length                  += len;
    }
-   self->_count = count;
 }
 
 
@@ -492,8 +500,11 @@ static void   shrinkWithStrings( NSMutableString *self,
 {
    NSString   *s;
 
-   if( self->_count <= 1)
-      return( self->_count ? self->_storage[ 0] : self);
+   if( ! self->_length)
+      return( @"");
+
+   if( self->_count == 1)
+      return( self->_storage[ 0]);
 
    // make one big string and use this as the first string
    s = [self immutableInstance];

@@ -1,0 +1,14 @@
+nil/empty init: abcxyz length: 6
+nil/empty substringToIndex:1: a
+all empty length: 0
+all empty UTF8: ''
+all empty substring length: 0
+all empty copy length: 0
+all empty compacted length: 0
+append nil/empty: a length: 1
+stringByAppendingString:nil: abc
+stringByAppendingString:empty: abc
+setString empty length: 0
+setString empty substring length: 0
+setString empty compacted: '' length: 0
+deleted all substringToIndex:0 length: 0

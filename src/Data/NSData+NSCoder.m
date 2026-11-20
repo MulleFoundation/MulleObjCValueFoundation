@@ -39,6 +39,13 @@
 #import "import-private.h"
 
 
+@protocol MulleObjCSharingDecoder
+
+- (BOOL) mulleSharesDecodedData;
+- (NSData *) mulleArchiveData;
+
+@end
+
 
 @implementation NSData( NSCoder)
 
@@ -56,6 +63,12 @@
    NSUInteger   length;
 
    bytes = [coder decodeBytesWithReturnedLength:&length];
+   if( [coder respondsToSelector:@selector( mulleSharesDecodedData)] &&
+       [(id <MulleObjCSharingDecoder>) coder mulleSharesDecodedData])
+      return( [self mulleInitWithBytesNoCopy:bytes
+                                      length:length
+                               sharingObject:[(id <MulleObjCSharingDecoder>) coder mulleArchiveData]]);
+
    return( [self initWithBytes:bytes
                         length:length]);
 }
@@ -81,6 +94,17 @@
 - (Class) classForCoder
 {
    return( [NSMutableData class]);
+}
+
+
+- (instancetype) initWithCoder:(NSCoder *) coder
+{
+   void         *bytes;
+   NSUInteger   length;
+
+   bytes = [coder decodeBytesWithReturnedLength:&length];
+   return( [self initWithBytes:bytes
+                        length:length]);
 }
 
 @end
