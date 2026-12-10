@@ -22,7 +22,7 @@
 ### 3.1. Umbrella Header: `src/MulleObjCValueFoundation.h`
 
 - Purpose: Umbrella header that exports the public API and version macros.
-- Version macro: `MULLE_OBJC_VALUE_FOUNDATION_VERSION` (currently `((0UL << 20) | (27 << 8) | 0)`).
+- Version macro: `MULLE_OBJC_VALUE_FOUNDATION_VERSION` (currently `((0UL << 20) | (28 << 8) | 0)`).
 - Usage: `#import "MulleObjCValueFoundation.h"`
 
 ### 3.2. String Classes: `src/String/*.h`
@@ -246,7 +246,8 @@ Key methods:
 - `- (NSData *) mulleSwappedUTF16CharacterData;`
 - `- (NSData *) mulleSwappedUTF32CharacterData;`
 
-**NSData+NSCoder.h** — NSCoding conformance for NSData.
+**NSData+NSCoder.h** — NSCoding conformance for NSData (and `NSMutableData( NSCoder)` in the same file):
+- `- (instancetype) initWithCoder:(NSCoder *) coder;` — for NSData, if the coder conforms to the private `MulleObjCSharingDecoder` protocol and `- (BOOL) mulleSharesDecodedData;` returns YES, the decoded bytes are adopted no-copy via `mulleInitWithBytesNoCopy:length:sharingObject:` with `- (NSData *) mulleArchiveData;`; otherwise the bytes are copied. `NSMutableData( NSCoder)` implements the same method (always copying decoded bytes).
 
 **NSMutableData+Unicode.h** — Unicode conversion operations for mutable data.
 
