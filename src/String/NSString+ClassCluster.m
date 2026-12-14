@@ -315,10 +315,17 @@ static NSString  *newStringOrNilWithUTF8Characters( char *buf,
    if( mulle_utf8_information( buf, len, &info))
       return( nil);
 
+   if( ! info.utf8len)
+      return( @"");
+
 #ifdef __MULLE_OBJC_TPS__
-   if( info.is_ascii && info.utf8len <= mulle_char7_get_maxlength())
+   if( MulleObjCChar7TPSIndex <= mulle_objc_get_taggedpointer_mask()
+       && info.is_ascii
+       && info.utf8len <= mulle_char7_get_maxlength())
       return( MulleObjCTaggedPointerChar7StringWithASCIICharacters( (char *) info.start, info.utf8len));
-   if( info.is_char5 && info.utf8len <= mulle_char5_get_maxlength())
+   if( MulleObjCChar5TPSIndex <= mulle_objc_get_taggedpointer_mask()
+       && info.is_char5
+       && info.utf8len <= mulle_char5_get_maxlength())
       return( MulleObjCTaggedPointerChar5StringWithASCIICharacters( (char *) info.start, info.utf8len));
 #endif
 
@@ -345,6 +352,10 @@ static NSString  *newStringWithUTF8Characters( char *buf,
    if( mulle_utf8_information( buf, len, &info))
       _NSThrowInvalidUTF8Exception( buf, len, &info);
 
+   // a BOM or a leading zero can leave nothing behind
+   if( ! info.utf8len)
+      return( @"");
+
 #ifdef __MULLE_OBJC_TPS__
    if( MulleObjCChar7TPSIndex <= mulle_objc_get_taggedpointer_mask()
        && info.is_ascii
@@ -352,7 +363,7 @@ static NSString  *newStringWithUTF8Characters( char *buf,
    {
       return( MulleObjCTaggedPointerChar7StringWithASCIICharacters( (char *) info.start, info.utf8len));
    }
-   if( MulleObjCChar7TPSIndex <= mulle_objc_get_taggedpointer_mask()
+   if( MulleObjCChar5TPSIndex <= mulle_objc_get_taggedpointer_mask()
        && info.is_char5
        && info.utf8len <= mulle_char5_get_maxlength())
    {
@@ -383,6 +394,10 @@ static NSString  *newStringWithUTF16Characters( mulle_utf16_t *buf,
    if( mulle_utf16_information( buf, len, &info))
       _NSThrowInvalidUTF16Exception( buf, len, &info, allocator);
 
+   // a BOM or a leading zero can leave nothing behind
+   if( ! info.utf16len)
+      return( @"");
+
 #ifdef __MULLE_OBJC_TPS__
    if( MulleObjCChar7TPSIndex <= mulle_objc_get_taggedpointer_mask()
        && info.is_ascii
@@ -391,7 +406,7 @@ static NSString  *newStringWithUTF16Characters( mulle_utf16_t *buf,
       return( MulleObjCTaggedPointerChar7StringWithUTF16Characters( info.start,
                                                                     info.utf16len));
    }
-   if( MulleObjCChar7TPSIndex <= mulle_objc_get_taggedpointer_mask()
+   if( MulleObjCChar5TPSIndex <= mulle_objc_get_taggedpointer_mask()
        && info.is_char5
        && info.utf16len <= mulle_char5_get_maxlength())
    {
@@ -401,8 +416,8 @@ static NSString  *newStringWithUTF16Characters( mulle_utf16_t *buf,
 #endif
 
    if( info.is_ascii)
-      return( _MulleObjCNewASCIIStringWithUTF16Characters( buf,
-                                                           info.utf8len,
+      return( _MulleObjCNewASCIIStringWithUTF16Characters( info.start,
+                                                           info.utf16len,
                                                            universe));
 
    if( info.is_utf15)
@@ -425,10 +440,18 @@ static NSString  *newStringWithUTF32Characters( mulle_utf32_t *buf,
    if( mulle_utf32_information( buf, len, &info))
       _NSThrowInvalidUTF32Exception( buf, len, &info, NULL);
 
+   // a BOM or a leading zero can leave nothing behind
+   if( ! info.utf32len)
+      return( @"");
+
 #ifdef __MULLE_OBJC_TPS__
-   if( info.is_ascii && info.utf32len <= mulle_char7_get_maxlength())
+   if( MulleObjCChar7TPSIndex <= mulle_objc_get_taggedpointer_mask()
+       && info.is_ascii
+       && info.utf32len <= mulle_char7_get_maxlength())
       return( MulleObjCTaggedPointerChar7StringWithCharacters( (unichar *) info.start, info.utf32len));
-   if( info.is_char5 && info.utf32len <= mulle_char5_get_maxlength())
+   if( MulleObjCChar5TPSIndex <= mulle_objc_get_taggedpointer_mask()
+       && info.is_char5
+       && info.utf32len <= mulle_char5_get_maxlength())
       return( MulleObjCTaggedPointerChar5StringWithCharacters( (unichar *) info.start, info.utf32len));
 #endif
 

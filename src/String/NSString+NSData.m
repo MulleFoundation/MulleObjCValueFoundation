@@ -341,18 +341,22 @@ char   *MulleStringEncodingUTF8String( NSStringEncoding encoding)
 
    allocator = MulleObjCInstanceGetAllocator( self);
 
+   // a BOM or a leading zero can leave nothing behind
+   if( ! info.utf16len)
+      return( @"");
+
 #ifdef __MULLE_OBJC_TPS__
    if( MulleObjCChar7TPSIndex <= mulle_objc_get_taggedpointer_mask()
        && info.is_ascii
-       && info.utf8len <= mulle_char7_get_maxlength())
+       && info.utf16len <= mulle_char7_get_maxlength())
    {
-      return( MulleObjCTaggedPointerChar7StringWithUTF16Characters( (mulle_utf16_t *) info.start, info.utf8len));
+      return( MulleObjCTaggedPointerChar7StringWithUTF16Characters( (mulle_utf16_t *) info.start, info.utf16len));
    }
    if( MulleObjCChar5TPSIndex <= mulle_objc_get_taggedpointer_mask()
        && info.is_char5
-       && info.utf8len <= mulle_char5_get_maxlength())
+       && info.utf16len <= mulle_char5_get_maxlength())
    {
-      return( MulleObjCTaggedPointerChar5StringWithUTF16Characters( (mulle_utf16_t *) info.start, info.utf8len));
+      return( MulleObjCTaggedPointerChar5StringWithUTF16Characters( (mulle_utf16_t *) info.start, info.utf16len));
    }
 #endif
 

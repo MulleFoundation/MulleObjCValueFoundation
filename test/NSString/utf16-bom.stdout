@@ -1,0 +1,6 @@
+bom only: 
+bom only length: 0
+bom+text: ABC
+bom+text length: 3
+bom+long: Hello, World!
+bom+long length: 13
