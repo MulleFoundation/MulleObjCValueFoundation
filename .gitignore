@@ -83,6 +83,10 @@ test/NSNumber/GCDAProfiling.c.o
 test/NSNumber/*.o
 test/00_noleak/MulleObjCDeps.html
 test/NSData/MulleObjCDeps.html
+test/00_noleak/*.html
+test/00_noleak/*.css
+test/NSData/*.html
+test/NSData/*.css
 .roam
 .graveyard
 *.tmp.*
