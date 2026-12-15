@@ -10,7 +10,6 @@
       repo="MulleObjCValueFoundation";
       homepage="https://github.com/MulleFoundation/MulleObjCValueFoundation";
       license="BSD-3-Clause";
-      version="0.28.0";
    };
    dependencies =
    (
