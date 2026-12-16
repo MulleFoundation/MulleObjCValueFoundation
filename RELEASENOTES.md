@@ -2,6 +2,10 @@
 
 
 
+
+
+
+
 * return an empty string when a leading BOM or zero leaves nothing
   behind, instead of calling the tagged pointer constructors with
   length zero, which assert
